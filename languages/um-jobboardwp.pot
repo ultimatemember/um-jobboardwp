@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T22:33:01+00:00\n"
+"POT-Creation-Date: 2026-12-09T22:34:11+00:00\n"
 "Project-Id-Version: Ultimate Member - JobBoardWP integration 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/um-jobboardwp\n"
 "X-Domain: um-jobboardwp\n"
@@ -129,4 +129,10 @@ msgstr ""
 #: um-jobboardwp.php:93
 #, php-format
 msgid "The <strong>%s</strong> extension requires the Ultimate Member plugin to be activated to work properly. You can download it <a href=\"https://wordpress.org/plugins/ultimate-member\">here</a>"
+msgstr ""
+
+#. translators: %s is the JobBoardWP extension name.
+#: um-jobboardwp.php:135
+#, php-format
+msgid "Sorry. You must activate the <strong>JobBoardWP</strong> plugin to use the %s."
 msgstr ""
