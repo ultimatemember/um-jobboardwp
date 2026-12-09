@@ -125,6 +125,17 @@ if ( ! function_exists( 'um_jobboardwp_check_dependencies' ) ) {
 				}
 
 				add_action( 'admin_notices', 'um_jobboardwp_dependencies' );
+			} elseif ( ! UM()->dependencies()->jobboardwp_active_check() ) {
+				// JobBoardWP plugin is not active.
+				function um_jobboardwp_dependencies() {
+					$allowed_html = array(
+						'strong' => array(),
+					);
+					// translators: %s is the JobBoardWP extension name.
+					echo '<div class="error"><p>' . wp_kses( sprintf( __( 'Sorry. You must activate the <strong>JobBoardWP</strong> plugin to use the %s.', 'um-jobboardwp' ), UM_JOBBOARDWP_EXTENSION ), $allowed_html ) . '</p></div>';
+				}
+
+				add_action( 'admin_notices', 'um_jobboardwp_dependencies' );
 			} else {
 				require_once UM_JOBBOARDWP_PATH . 'includes/class-um-jobboardwp.php';
 				UM()->set_class( 'JobBoardWP', true );
