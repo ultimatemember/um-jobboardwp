@@ -10,9 +10,9 @@
  * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: um-jobboardwp
  * Domain Path: /languages
- * Requires at least: 6.2
- * Requires PHP: 7.0
- * UM version: 2.10.5
+ * Requires at least: 6.9
+ * Requires PHP: 7.2
+ * UM version: 2.15.0
  * JobBoardWP version: 1.3.4
  * Requires Plugins: ultimate-member, jobboardwp
  * UM Cross Extensions: um-messaging, um-notifications, um-social-activity, um-user-bookmarks, um-verified-users
