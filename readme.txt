@@ -3,13 +3,13 @@ Author URI: https://ultimatemember.com/
 Plugin URI: https://wordpress.org/plugins/um-jobboardwp/
 Contributors: ultimatemember, nsinelnikov, champsupertramp
 Tags: job, job board, job listing, bookmarks, profile tabs
-Requires PHP: 7.0
-Requires at least: 6.2
+Requires PHP: 7.2
+Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
-Requires UM core at least: 2.10.5
+Requires UM core at least: 2.15.0
 
 Integrates Ultimate Member with JobBoardWP listings plugin
 
@@ -90,9 +90,21 @@ Got a problem or need help with Ultimate Member - JobBoardWP? Head over to our [
 
 == Changelog ==
 
-= 1.1.0: January xx, 2026 =
+= Important: Please update to Ultimate Member 2.15.0 before updating the extension =
 
+= 1.1.0: December xx, 2026 =
 
+* Added: Site Health information about the extension settings and the "JobBoardWP" user role settings
+* Added: Sanitizing of the extension settings and the "JobBoardWP" user role settings on save
+* Fixed: Job titles in the JobBoardWP job expiration reminder emails are no longer replaced with the Ultimate Member restricted content title (requires JobBoardWP 1.3.4)
+* Tweak: The "Jobs Dashboard" account tab setting moved from Ultimate Member > Settings > Extensions > JobBoardWP to Ultimate Member > Settings > General > Account
+* Tweak: Integrations with the Ultimate Member - Social Activity, Private Messages, Real-time Notifications, User Bookmarks and Verified Users extensions moved to these extensions. Please update them to the latest versions to keep the JobBoardWP features
+* Tweak: Late escaping of the "Jobs" and "Job dashboard" profile tabs content
+* Tweak: Removed the legacy translations loading. Translations are loaded by WordPress
+* Tweak: Removed the `do_shortcode()` fallback for WordPress versions older than 5.4
+* Tweak: Code refactoring based on the WordPress Coding Standards. The `um_ext\um_jobboardwp\core\*` classes are replaced with the `um_ext\um_jobboardwp\admin\*`, `um_ext\um_jobboardwp\common\*` and `um_ext\um_jobboardwp\frontend\*` classes
+* Tweak: License changed to GPLv3
+* Updated: Minimum required versions: WordPress 6.9, PHP 7.2, Ultimate Member 2.15.0, JobBoardWP 1.3.4
 
 = 1.0.9: November 14, 2024 =
 
@@ -138,3 +150,8 @@ Got a problem or need help with Ultimate Member - JobBoardWP? Head over to our [
 = 1.0.0: August 11, 2020 =
 
 * Initial Release
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+This version requires Ultimate Member 2.15.0, WordPress 6.9, PHP 7.2 and JobBoardWP 1.3.4. Integrations with Social Activity, Private Messages, Real-time Notifications, User Bookmarks and Verified Users moved to these extensions: please update them too.
