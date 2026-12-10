@@ -17,32 +17,35 @@ Integrates Ultimate Member with JobBoardWP listings plugin
 
 Ultimate Member - JobBoardWP integration is an easy to use and lightweight plugin that enables you to add integration between job board functionality and user profiles to your website.
 
-= Integrations: =
-
-Ultimate Member
+= Features: =
 
 * User Profile tab with the user's posted jobs;
-* Add tab to account page for users with employer role;
+* User Profile tab with the jobs dashboard (visible to the profile owner only);
+* Account page tab with the jobs dashboard;
+
+= Integrations with other Ultimate Member extensions: =
+
+The integrations with other Ultimate Member extensions are included in these extensions. Please keep them updated to the latest versions.
 
 Ultimate Member - Social Activity
 
-* Social Activity post about job posted;
-* Social Activity post about the job was filled;
+* Social Activity post about a posted job;
+* Social Activity post about a filled job;
 
-Ultimate Member - Private Messaging
+Ultimate Member - Private Messages
 
-* Individual job post message to author near the "apply a job" button;
+* Messages button for the job author near the "Apply for job" button in an individual job post;
 
-Ultimate Member - Real-time notifications
+Ultimate Member - Real-time Notifications
 
-* Notification then your job is approved;
-* Notification then your job is expired;
+* Notification when your job is approved;
+* Notification when your job is expired;
 
 Ultimate Member - User Bookmarks
 
-* Show bookmark icon on jobs list;
+* Bookmark icon in the jobs list;
 
-Ultimate Member - Verified users
+Ultimate Member - Verified Users
 
 * Only verified users can apply for jobs;
 
@@ -50,26 +53,26 @@ Ultimate Member - Verified users
 
 The plugin makes it easy for you to manage settings from the wp-admin.
 
-Ultimate Member
+Ultimate Member - JobBoardWP integration
 
-* Show account tab with jobs dashboard ( Ultimate Member > Settings > Extensions > JobBoardWP );
-* Show profile tab with the user's jobs list ( Ultimate Member > Settings > Appearance > Profile Menu generally and for every role Ultimate Member > User Roles > Edit > JobBoardWP metabox);
+* Show account tab with the jobs dashboard ( Ultimate Member > Settings > General > Account );
+* Show profile tabs with the user's jobs list and jobs dashboard ( Ultimate Member > Settings > Appearance > Profile Menu generally, and for every role in Ultimate Member > User Roles > Edit > JobBoardWP metabox );
 
 Ultimate Member - Social Activity
 
 * Checkboxes to enable/disable activity posts regarding jobs in Ultimate Member > Settings > Extensions > Social Activity
 
-Ultimate Member - Private Messaging
+Ultimate Member - Private Messages
 
-* "Show messages button in individual job post" option in Ultimate Member > Settings > Extensions > Private Messages
+* "Display messages button in individual job post" option in Ultimate Member > Settings > Extensions > Private Messaging
 
-Ultimate Member - Real-time notifications
+Ultimate Member - Real-time Notifications
 
 * Notifications templates in Ultimate Member > Settings > Extensions > Notifications
 
-Ultimate Member - Verified users
+Ultimate Member - Verified Users
 
-* "Only verified users can apply for jobs" option in Ultimate Member > Settings > Extensions > Verified users
+* "Restrict job applications to verified users only" option in Ultimate Member > Settings > Extensions > Verified Users
 
 = Documentation & Support =
 
@@ -78,7 +81,7 @@ Got a problem or need help with Ultimate Member - JobBoardWP? Head over to our [
 == Installation ==
 
 1. Activate the plugin
-2. That's it. Go to Ultimate Member > Settings > Extensions > JobBoardWP to customize plugin options
+2. That's it. Go to Ultimate Member > Settings > General > Account to customize the account tab, and to Ultimate Member > Settings > Appearance > Profile Menu to customize the profile tabs
 3. For more details, please visit the official [Documentation](https://docs.ultimatemember.com/category/1573-jobboardwp) page.
 
 == Screenshots ==
