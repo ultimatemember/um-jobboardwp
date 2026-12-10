@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T08:10:11+00:00\n"
+"POT-Creation-Date: 2026-12-10T08:32:01+00:00\n"
 "Project-Id-Version: Ultimate Member - JobBoardWP integration 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/um-jobboardwp\n"
 "X-Domain: um-jobboardwp\n"
@@ -84,16 +84,17 @@ msgid "This debug information for your \"%s\" extension installation can assist 
 msgstr ""
 
 #: includes/admin/class-site-health.php:49
+#: includes/admin/templates/role/jobboardwp.php:20
+msgid "Disable jobs tab"
+msgstr ""
+
 #: includes/admin/class-site-health.php:53
-msgid "Disable jobs tab? "
+#: includes/admin/templates/role/jobboardwp.php:28
+msgid "Disable job dashboard tab"
 msgstr ""
 
 #: includes/admin/templates/role/jobboardwp.php:19
 msgid "Jobs tab"
-msgstr ""
-
-#: includes/admin/templates/role/jobboardwp.php:20
-msgid "Disable jobs tab"
 msgstr ""
 
 #: includes/admin/templates/role/jobboardwp.php:21
@@ -102,10 +103,6 @@ msgstr ""
 
 #: includes/admin/templates/role/jobboardwp.php:27
 msgid "Job dashboard tab"
-msgstr ""
-
-#: includes/admin/templates/role/jobboardwp.php:28
-msgid "Disable job dashboard tab"
 msgstr ""
 
 #: includes/admin/templates/role/jobboardwp.php:29
