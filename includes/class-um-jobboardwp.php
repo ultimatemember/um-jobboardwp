@@ -38,7 +38,7 @@ class UM_JobBoardWP {
 	}
 
 	/**
-	 * @return um_ext\um_jobboardwp\common\Setup()
+	 * @return um_ext\um_jobboardwp\common\Setup
 	 */
 	public function setup() {
 		if ( empty( UM()->classes['um_jobboardwp_setup'] ) ) {
@@ -48,7 +48,7 @@ class UM_JobBoardWP {
 	}
 
 	/**
-	 * @return um_ext\um_friends\admin\Init
+	 * @return um_ext\um_jobboardwp\admin\Init
 	 */
 	public function admin() {
 		if ( empty( UM()->classes['um_ext\um_jobboardwp\admin\init'] ) ) {
