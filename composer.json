@@ -2,7 +2,7 @@
   "name": "ultimatemember/um-jobboardwp",
   "description": "UM:JobBoardWP - Integration tools for development",
   "type": "project",
-  "license": "GPL-2.0-or-later",
+  "license": "GPL-3.0-or-later",
   "authors": [
     {
       "name": "Ultimate Member Ltd.",
