@@ -46,11 +46,11 @@ class Site_Health {
 
 		$info[] = array(
 			'disable_jobs_tab'          => array(
-				'label' => __( 'Disable jobs tab? ', 'um-jobboardwp' ),
+				'label' => __( 'Disable jobs tab', 'um-jobboardwp' ),
 				'value' => ! empty( $rolemeta['_um_disable_jobs_tab'] ) ? $labels['yes'] : $labels['no'],
 			),
 			'disable_job_dashboard_tab' => array(
-				'label' => __( 'Disable jobs tab? ', 'um-jobboardwp' ),
+				'label' => __( 'Disable job dashboard tab', 'um-jobboardwp' ),
 				'value' => ! empty( $rolemeta['_um_disable_job_dashboard_tab'] ) ? $labels['yes'] : $labels['no'],
 			),
 		);
