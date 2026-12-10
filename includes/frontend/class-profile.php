@@ -20,10 +20,8 @@ class Profile {
 		add_action( 'um_profile_content_jobboardwp', array( &$this, 'profile_tab_content' ) );
 		add_action( 'um_profile_content_jobboardwp_dashboard', array( &$this, 'profile_tab_dashboard_content' ) );
 
-		// New UI only for proper displaying JS templates on the User Profile page
+		// JS templates are printed outside the profile tabs content, because the content is escaped with wp_kses().
 		add_action( 'um_pre_profile_shortcode', array( &$this, 'custom_js_template_profile' ), 11 );
-		add_action( 'jb_before_jobs_list_shortcode', array( &$this, 'move_template_to_footer' ) );
-		add_action( 'jb_before_jobs_dashboard_shortcode', array( &$this, 'move_template_to_footer' ) );
 	}
 
 	/**
@@ -61,7 +59,7 @@ class Profile {
 	 * @since 1.0
 	 */
 	public function profile_tab_content() {
-		echo wp_kses( apply_shortcodes( '[jb_jobs employer-id="' . um_profile_id() . '" hide-search="1" hide-location-search="1" hide-filters="1" hide-job-types="1" /]' ), UM()->get_allowed_html( 'templates' ) );
+		echo wp_kses( $this->apply_shortcodes_without_js_templates( '[jb_jobs employer-id="' . um_profile_id() . '" hide-search="1" hide-location-search="1" hide-filters="1" hide-job-types="1" /]' ), UM()->get_allowed_html( 'templates' ) );
 	}
 
 	/**
@@ -69,14 +67,17 @@ class Profile {
 	 * @since 1.0
 	 */
 	public function profile_tab_dashboard_content() {
-		echo wp_kses( apply_shortcodes( '[jb_jobs_dashboard /]' ), UM()->get_allowed_html( 'templates' ) );
+		echo wp_kses( $this->apply_shortcodes_without_js_templates( '[jb_jobs_dashboard /]' ), UM()->get_allowed_html( 'templates' ) );
 	}
 
+	/**
+	 * Prints the JS templates of the active JobBoardWP profile tab.
+	 *
+	 * Works for the predefined User page and for any other page with the profile shortcode.
+	 *
+	 * @since 1.1.0
+	 */
 	public function custom_js_template_profile() {
-		if ( ! um_is_predefined_page( 'user' ) ) {
-			return;
-		}
-
 		$active_tab = UM()->profile()->active_tab();
 		if ( 'jobboardwp' === $active_tab ) {
 			// Must match the `[jb_jobs]` shortcode attributes in profile_tab_content(). The shortcode doesn't pass `no-logo`,
@@ -95,25 +96,36 @@ class Profile {
 		}
 	}
 
-	public function move_template_to_footer() {
-		if ( ! um_is_predefined_page( 'user' ) ) {
-			return;
-		}
+	/**
+	 * Applies the JobBoardWP shortcode without its JS templates.
+	 *
+	 * The profile tabs content is escaped with wp_kses(), which strips `<script>` tags but keeps their content.
+	 * The JS templates are printed separately in custom_js_template_profile().
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $shortcode JobBoardWP shortcode.
+	 *
+	 * @return string
+	 */
+	private function apply_shortcodes_without_js_templates( $shortcode ) {
+		add_action( 'jb_change_template_part', array( &$this, 'jb_change_template_part' ) );
+		$content = apply_shortcodes( $shortcode );
+		remove_action( 'jb_change_template_part', array( &$this, 'jb_change_template_part' ) );
 
-		$active_tab = UM()->profile()->active_tab();
-		if ( 'jobboardwp' === $active_tab || 'jobboardwp_dashboard' === $active_tab ) {
-			add_action( 'jb_change_template_part', array( &$this, 'jb_change_template_part' ) );
-			add_action( 'um_profile_footer', array( &$this, 'return_proper_content' ) );
-		}
+		return $content;
 	}
 
+	/**
+	 * Skips the JS templates of the jobs list and jobs dashboard.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $template_name Template name passed by reference.
+	 */
 	public function jb_change_template_part( &$template_name ) {
 		if ( 'js/jobs-list' === $template_name || 'js/jobs-dashboard' === $template_name ) {
 			$template_name = '';
 		}
-	}
-
-	public function return_proper_content() {
-		remove_action( 'jb_change_template_part', array( &$this, 'jb_change_template_part' ) );
 	}
 }
