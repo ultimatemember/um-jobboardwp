@@ -102,6 +102,7 @@ Got a problem or need help with Ultimate Member - JobBoardWP? Head over to our [
 * Fixed: Job titles in the JobBoardWP job expiration reminder emails are no longer replaced with the Ultimate Member restricted content title (requires JobBoardWP 1.3.4)
 * Tweak: The "Jobs Dashboard" account tab setting moved from Ultimate Member > Settings > Extensions > JobBoardWP to Ultimate Member > Settings > General > Account
 * Tweak: Integrations with the Ultimate Member - Social Activity, Private Messages, Real-time Notifications, User Bookmarks and Verified Users extensions moved to these extensions. Please update them to the latest versions to keep the JobBoardWP features
+* Tweak: The extension isn't loaded and shows an admin notice when JobBoardWP is older than 1.3.4
 * Tweak: Late escaping of the "Jobs" and "Job dashboard" profile tabs content
 * Tweak: Removed the legacy translations loading. Translations are loaded by WordPress
 * Tweak: Removed the `do_shortcode()` fallback for WordPress versions older than 5.4

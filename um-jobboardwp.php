@@ -48,6 +48,7 @@ define( 'UM_JOBBOARDWP_VERSION', $plugin_data['Version'] );
 define( 'UM_JOBBOARDWP_TEXTDOMAIN', 'um-jobboardwp' );
 define( 'UM_JOBBOARDWP_REQUIRES', '2.15.0' );
 define( 'UM_JOBBOARDWP_REQUIRES_NEW_UI', '3.0.0-alpha-20260710' );
+define( 'UM_JOBBOARDWP_JB_REQUIRES', '1.3.4' );
 
 add_action( 'plugins_loaded', 'um_jobboardwp_check_dependencies', -20 );
 
@@ -125,14 +126,25 @@ if ( ! function_exists( 'um_jobboardwp_check_dependencies' ) ) {
 				}
 
 				add_action( 'admin_notices', 'um_jobboardwp_dependencies' );
-			} elseif ( ! UM()->dependencies()->jobboardwp_active_check() ) {
-				// JobBoardWP plugin is not active.
+			} elseif ( ! UM()->dependencies()->jobboardwp_active_check() || ! function_exists( 'JB' ) || ! defined( 'JB_VERSION' ) ) {
+				// JobBoardWP plugin is not active, or it's marked as active but isn't loaded (e.g. its folder was removed).
 				function um_jobboardwp_dependencies() {
 					$allowed_html = array(
 						'strong' => array(),
 					);
 					// translators: %s is the JobBoardWP extension name.
 					echo '<div class="error"><p>' . wp_kses( sprintf( __( 'Sorry. You must activate the <strong>JobBoardWP</strong> plugin to use the %s.', 'um-jobboardwp' ), UM_JOBBOARDWP_EXTENSION ), $allowed_html ) . '</p></div>';
+				}
+
+				add_action( 'admin_notices', 'um_jobboardwp_dependencies' );
+			} elseif ( version_compare( JB_VERSION, UM_JOBBOARDWP_JB_REQUIRES, '<' ) ) {
+				// JobBoardWP old version is active.
+				function um_jobboardwp_dependencies() {
+					$allowed_html = array(
+						'strong' => array(),
+					);
+					// translators: %1$s is the JobBoardWP extension name; %2$s is the required JobBoardWP version.
+					echo '<div class="error"><p>' . wp_kses( sprintf( __( 'The <strong>%1$s</strong> extension requires the <strong>JobBoardWP</strong> plugin to be %2$s or higher. Please update JobBoardWP to the latest version.', 'um-jobboardwp' ), UM_JOBBOARDWP_EXTENSION, UM_JOBBOARDWP_JB_REQUIRES ), $allowed_html ) . '</p></div>';
 				}
 
 				add_action( 'admin_notices', 'um_jobboardwp_dependencies' );
