@@ -37,6 +37,26 @@ if ( ! empty( $options['uninstall_on_delete'] ) ) {
 
 	update_option( 'um_options', $options );
 
+	// Remove the extension settings from the user roles settings.
+	$um_jobboardwp_role_meta_keys = array( '_um_disable_jobs_tab', '_um_disable_job_dashboard_tab' );
+	$um_jobboardwp_roles          = wp_roles()->roles;
+	foreach ( array_keys( $um_jobboardwp_roles ) as $um_jobboardwp_role_key ) {
+		// Ultimate Member custom roles are stored with the `um_` prefix, their settings - without it.
+		if ( 0 === strpos( $um_jobboardwp_role_key, 'um_' ) ) {
+			$um_jobboardwp_role_key = substr( $um_jobboardwp_role_key, 3 );
+		}
+
+		$um_jobboardwp_role_meta = get_option( "um_role_{$um_jobboardwp_role_key}_meta" );
+		if ( empty( $um_jobboardwp_role_meta ) || ! is_array( $um_jobboardwp_role_meta ) ) {
+			continue;
+		}
+
+		$um_jobboardwp_role_meta_updated = array_diff_key( $um_jobboardwp_role_meta, array_flip( $um_jobboardwp_role_meta_keys ) );
+		if ( count( $um_jobboardwp_role_meta_updated ) !== count( $um_jobboardwp_role_meta ) ) {
+			update_option( "um_role_{$um_jobboardwp_role_key}_meta", $um_jobboardwp_role_meta_updated );
+		}
+	}
+
 	delete_option( 'um_jobboardwp_last_version_upgrade' );
 	delete_option( 'um_jobboardwp_version' );
 }
