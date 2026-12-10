@@ -85,6 +85,11 @@ class Account {
 		return $scripts;
 	}
 
+	/**
+	 * Prints the "Jobs Dashboard" JS template on the Account page (new UI).
+	 *
+	 * @since 1.1.0
+	 */
 	public function custom_js_template_account() {
 		if ( ! UM()->is_new_ui() ) {
 			return;
@@ -101,6 +106,11 @@ class Account {
 		}
 	}
 
+	/**
+	 * Skips the "Jobs Dashboard" JS template inside the account tab content (new UI).
+	 *
+	 * @since 1.1.0
+	 */
 	public function move_template_to_footer() {
 		if ( ! UM()->is_new_ui() ) {
 			return;
@@ -114,12 +124,24 @@ class Account {
 		add_action( 'um_after_account_page_load', array( &$this, 'return_proper_content' ) );
 	}
 
+	/**
+	 * Skips the jobs dashboard JS template.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $template_name Template name passed by reference.
+	 */
 	public function jb_change_template_part( &$template_name ) {
 		if ( 'js/jobs-dashboard' === $template_name ) {
 			$template_name = '';
 		}
 	}
 
+	/**
+	 * Restores the JS templates after the Account page is loaded (new UI).
+	 *
+	 * @since 1.1.0
+	 */
 	public function return_proper_content() {
 		remove_action( 'jb_change_template_part', array( &$this, 'jb_change_template_part' ) );
 	}
