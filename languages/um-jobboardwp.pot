@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T08:34:44+00:00\n"
+"POT-Creation-Date: 2026-12-10T08:35:04+00:00\n"
 "Project-Id-Version: Ultimate Member - JobBoardWP integration 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/um-jobboardwp\n"
 "X-Domain: um-jobboardwp\n"
@@ -36,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: um-jobboardwp.php:8
-msgid "http://ultimatemember.com/"
+msgid "https://ultimatemember.com/"
 msgstr ""
 
 #: includes/admin/class-metabox.php:34
