@@ -8,7 +8,7 @@ Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 1.1.0
 License: GPLv3
-License URI: http://www.gnu.org/licenses/gpl-3.0.txt
+License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 Requires UM core at least: 2.15.0
 
 Integrates Ultimate Member with JobBoardWP listings plugin

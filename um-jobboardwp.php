@@ -5,9 +5,9 @@
  * Description: Integrates Ultimate Member with JobBoardWP
  * Version: 1.1.0
  * Author: Ultimate Member
- * Author URI: http://ultimatemember.com/
+ * Author URI: https://ultimatemember.com/
  * License: GPLv3
- * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: um-jobboardwp
  * Domain Path: /languages
  * Requires at least: 6.9
