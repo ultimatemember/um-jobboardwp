@@ -79,10 +79,12 @@ class Profile {
 
 		$active_tab = UM()->profile()->active_tab();
 		if ( 'jobboardwp' === $active_tab ) {
+			// Must match the `[jb_jobs]` shortcode attributes in profile_tab_content(). The shortcode doesn't pass `no-logo`,
+			// so JobBoardWP takes it from the "jobs-list-no-logo" option.
 			$jb_jobs_list = array(
 				'employer-id'          => um_profile_id(),
 				'hide-search'          => true,
-				'no-logo'              => true,
+				'no-logo'              => (bool) JB()->options()->get( 'jobs-list-no-logo' ),
 				'hide-location-search' => true,
 				'hide-filters'         => true,
 				'hide-job-types'       => true,
