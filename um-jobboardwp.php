@@ -20,7 +20,7 @@
  * @package UM_JobBoardWP
  */
 
-// TODO Don't release until full review of the Notifications, Activity and Verified Users with new UI.
+// TODO Don't release until full review of the Notifications and Activity with new UI.
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
