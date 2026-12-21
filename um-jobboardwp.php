@@ -20,8 +20,6 @@
  * @package UM_JobBoardWP
  */
 
-// TODO Don't release until full review of the Notifications with new UI.
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
